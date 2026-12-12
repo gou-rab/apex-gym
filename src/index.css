@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (RGB triplets so Tailwind alpha modifiers work) */
+:root,
+[data-theme='volt'] {
+  --bg: 9 9 11;
+  --panel: 20 20 24;
+  --line: 39 39 46;
+  --ink: 244 244 245;
+  --mute: 161 161 170;
+  --volt: 163 230 53;
+  --cyan: 56 189 248;
+  --warn: 251 113 133;
+  --grid: rgba(163, 230, 53, 0.05);
+  color-scheme: dark;
+}
+[data-theme='titanium'] {
+  --bg: 236 238 241;
+  --panel: 255 255 255;
+  --line: 212 215 220;
+  --ink: 17 24 39;
+  --mute: 75 85 99;
+  --volt: 77 124 15;
+  --cyan: 2 132 199;
+  --warn: 225 29 72;
+  --grid: rgba(17, 24, 39, 0.05);
+  color-scheme: light;
+}
+[data-theme='infrared'] {
+  --bg: 15 6 7;
+  --panel: 28 14 15;
+  --line: 58 30 30;
+  --ink: 254 242 238;
+  --mute: 196 160 152;
+  --volt: 251 146 60;
+  --cyan: 244 63 94;
+  --warn: 250 204 21;
+  --grid: rgba(251, 146, 60, 0.05);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-bg text-ink font-body antialiased;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color;
+  transition-duration: 0.5s;
+  transition-timing-function: ease;
+}
+button,
+a,
+input,
+select,
+textarea {
+  transition-duration: 0.2s;
+}
+
+::selection {
+  background: rgb(var(--volt) / 0.35);
+}
+
+@layer components {
+  .carbon {
+    background-color: rgb(var(--panel));
+    background-image: linear-gradient(45deg, var(--grid) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--grid) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--grid) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--grid) 75%);
+    background-size: 8px 8px;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-panel/80 backdrop-blur;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.25em] text-volt;
+  }
+  .h-section {
+    @apply font-display text-3xl font-bold uppercase leading-none tracking-tight md:text-5xl;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan disabled:opacity-50;
+  }
+  .btn-volt {
+    @apply btn bg-volt text-black hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-ink hover:border-volt hover:text-volt;
+  }
+  .chip {
+    @apply rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-mute hover:border-volt hover:text-ink;
+  }
+  .chip-on {
+    @apply border-volt bg-volt text-black hover:text-black;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-bg/60 px-3 py-2.5 text-sm text-ink placeholder:text-mute/70 focus:border-cyan focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-mute;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Floating gallery strip (contact footer) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+.float-card {
+  animation: float-y 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .float-card {
+    animation: none;
+  }
+}
+.timeline-fill {
+  width: 100%;
+  background: linear-gradient(90deg, rgb(var(--cyan)), rgb(var(--volt)));
+}
