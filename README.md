@@ -3,7 +3,7 @@
 A 3D, scroll-driven gym website built with **Vite + React 18, Three.js, @react-three/fiber, @react-three/drei, GSAP ScrollTrigger, Tailwind CSS and Lucide icons**.
 
 It is a **100% static site with no backend**. All forms save to the browser's `localStorage`, and members can forward any submission to the owner by **WhatsApp or email** with one click.
-
+ Live link of the website : "https://apex-gym-7wiz.onrender.com"
 ---
 
 ## Features
